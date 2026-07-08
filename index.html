@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuvaraj R | Premium Portfolio</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;600&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #050816;
+            --primary-color: #7C3AED;
+            --secondary-color: #00E5FF;
+            --accent-color: #FFD54F;
+            --text-color: #FFFFFF;
+            --text-muted: #A3A3C2;
+            --glass-bg: rgba(13, 17, 39, 0.45);
+            --glass-border: rgba(124, 58, 237, 0.2);
+            --glass-border-hover: rgba(0, 229, 255, 0.4);
+            
+            --font-outfit: 'Outfit', sans-serif;
+            --font-poppins: 'Poppins', sans-serif;
+            --font-space: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        html, body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-poppins);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-outfit);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .text-secondary { color: var(--secondary-color); }
+        .font-space { font-family: var(--font-space); }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Premium Tracking Cursor */
+        .custom-cursor {
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--secondary-color);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+        }
+
+        .custom-cursor-dot {
+            width: 4px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Preloader Interface */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .preloader-content {
+            text-align: center;
+            width: 280px;
+        }
+
+        .loader-title {
+            font-family: var(--font-space);
+            font-size: 2.2rem;
+            letter-spacing: 0.3em;
+            margin-bottom: 8px;
+            background: linear-gradient(180deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .loader-subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            color: var(--primary-color);
+            margin-bottom: 24px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        /* Layout Architecture */
+        section {
+            position: relative;
+            min-height: 100vh;
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-family: var(--font-space);
+            margin-bottom: 48px;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        /* Premium Glassmorphism Interface */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 48px;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .glass-card:hover {
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 20px 40px rgba(0, 229, 255, 0.06);
+        }
+
+        /* Hero Background Setup */
+        #hero {
+            height: 100vh;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(5,8,22,0.6) 0%, var(--bg-color) 95%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-content h2 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 8px;
+        }
+
+        .hero-content h3 {
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            font-family: var(--font-space);
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .hero-content .hero-sub {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* Magnetic Premium Buttons */
+        .btn-glow {
+            display: inline-block;
+            padding: 14px 36px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            text-decoration: none;
+            font-family: var(--font-space);
+            font-weight: 600;
+            border-radius: 30px;
+            letter-spacing: 0.05em;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-glow:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.35);
+            background: transparent;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+            color: #fff;
+        }
+
+        /* About Frameworks */
+        .about-text {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-weight: 300;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .location-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.03);
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .location-icon {
+            color: var(--secondary-color);
+            animation: spatialPulse 2s infinite alternate;
+        }
+
+        @keyframes spatialPulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Vertical Timeline CSS Engine */
+        .timeline {
+            position: relative;
+            max-width: 860px;
+            margin: 60px auto 0 auto;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            transform: translateX(-50%);
+            transform-origin: top center;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item.left { left: 0; padding-right: 40px; text-align: right; }
+        .timeline-item.right { left: 50%; padding-left: 40px; text-align: left; }
+
+        .timeline-card { padding: 32px; }
+
+        .timeline-date {
+            font-family: var(--font-space);
+            color: var(--accent-color);
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Skills Layout */
+        #skills-sphere-container {
+            width: 100%;
+            height: 450px;
+            position: relative;
+        }
+
+        /* Spatial HTML Label Matrix */
+        .spatial-skill-tag {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            background: rgba(13, 17, 39, 0.7);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: #fff;
+            font-family: var(--font-space);
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: crosshair;
+            transition: border-color 0.3s ease, background-color 0.3s ease, scale 0.3s ease;
+        }
+
+        .spatial-skill-tag:hover {
+            border-color: var(--secondary-color);
+            background: var(--primary-color);
+            scale: 1.25;
+            z-index: 100 !important;
+        }
+
+        /* Project Showcases Layout */
+        .main-project-card {
+            background: linear-gradient(145deg, rgba(124,58,237,0.08), rgba(5,8,22,0.5));
+        }
+
+        .project-tag {
+            font-family: var(--font-space);
+            color: var(--accent-color);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+        }
+
+        .main-project-card h3 { font-size: 2.2rem; margin-bottom: 16px; }
+        .project-desc { font-size: 1.1rem; margin-bottom: 28px; max-width: 700px; }
+
+        .tech-stack, .mini-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tech-stack span {
+            font-family: var(--font-space);
+            font-size: 0.85rem;
+            background: rgba(255,255,255,0.05);
+            padding: 6px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .mini-project { padding: 32px; }
+        .mini-project h4 { font-size: 1.3rem; margin-bottom: 12px; }
+        .mini-tech span { font-size: 0.75rem; color: var(--secondary-color); }
+
+        /* Credentials Layout */
+        .certificate-card { text-align: center; padding: 40px 24px; cursor: pointer; }
+        .cert-badge { font-size: 2.2rem; color: var(--accent-color); margin-bottom: 16px; }
+        .view-cert-link {
+            font-family: var(--font-space);
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            margin-top: 16px;
+            display: inline-block;
+        }
+
+        .download-btn { background: rgba(124, 58, 237, 0.1); border-color: rgba(124, 58, 237, 0.4); }
+        .view-resume-btn { background: rgba(0, 229, 255, 0.1); border-color: rgba(0, 229, 255, 0.4); }
+
+        /* Cinematic Footer System */
+        footer {
+            background-color: #010206;
+            padding: 40px 24px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            position: relative;
+            z-index: 2;
+        }
+
+        footer p { font-size: 0.9rem; letter-spacing: 0.05em; }
+
+        /* Modal Architecture Layers */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(5, 8, 22, 0.92);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            z-index: 10005;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-card { 
+            width: 92%; 
+            max-width: 550px; 
+            position: relative; 
+            text-align: center; 
+            transform: scale(0.9) translateY(30px);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-overlay.active .modal-card { transform: scale(1) translateY(0); }
+
+        /* Resume Large Interactive Matrix Container */
+        .resume-overlay-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(3, 4, 10, 0.98);
+            z-index: 10010;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+        .resume-overlay-modal.active { opacity: 1; pointer-events: auto; }
+
+        .resume-container-box {
+            width: 90%;
+            max-width: 900px;
+            height: 85vh;
+            background: rgba(13, 17, 39, 0.7);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 20px;
+            padding: 24px;
+            position: relative;
+            transform: translateY(50px) scale(0.95);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .resume-overlay-modal.active .resume-container-box { transform: translateY(0) scale(1); }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover { color: var(--secondary-color); border-color: var(--secondary-color); background: rgba(0,229,255,0.05); }
+        
+        .modal-placeholder-img {
+            height: 180px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .modal-big-icon { font-size: 4rem; color: var(--primary-color); }
+        
+        /* Interactive Tech Scanner Effect */
+        .laser-scanner-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+            box-shadow: 0 0 12px var(--secondary-color);
+            opacity: 0;
+            z-index: 5;
+        }
+
+        /* Iframe Framework Wrapper */
+        .pdf-frame-wrapper {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .pdf-frame-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Responsive Breakpoint Matrices */
+        @media(max-width: 768px) {
+            .timeline-line { left: 24px; }
+            .timeline-item { width: 100%; text-align: left !important; padding-left: 54px !important; padding-right: 0 !important; }
+            #skills-sphere-container { height: 350px; }
+            .glass-card { padding: 32px 24px; }
+            .resume-container-box { height: 80vh; width: 95%; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="preloader-content">
+            <h1 class="loader-title">YUVARAJ R</h1>
+            <p class="loader-subtitle">Loading Portfolio...</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <div id="scroll-content">
+
+        <section id="hero">
+            <div class="video-container">
+                <video autoplay muted loop playsinline src="Use_the_uploaded_image_as_the.mp4"></video>
+                <div class="video-overlay"></div>
+            </div>
+            <div class="hero-content container">
+                <h2 class="reveal-text">Hi, I'm <span class="text-gradient">Yuvaraj R</span></h2>
+                <h3 class="reveal-text">Full Stack Web Developer</h3>
+                <p class="reveal-text">M.Sc Computer Science Student</p>
+                <p class="hero-sub reveal-text">Building Modern Digital Experiences.</p>
+                <a href="#about" class="btn-magnetic btn-glow scroll-to">Explore Portfolio</a>
+            </div>
+        </section>
+
+        <section id="about" class="scroll-section">
+            <div class="container">
+                <div class="glass-card tilt-card-3d">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="about-text">
+                        I'm <strong>Yuvaraj R</strong>, currently pursuing my M.Sc in Computer Science at 
+                        <span class="text-secondary">Sri Manakula Vinayagar Engineering College</span>. 
+                        Passionate about Full Stack Development, UI/UX Design, and engineering high-fidelity web applications.
+                    </p>
+                    <div class="location-box">
+                        <i class="fa-solid fa-location-dot location-icon"></i>
+                        <span>Chidambaram, Tamil Nadu, India</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="scroll-section">
+            <div class="container">
+                <h2 class="section-title text-center">Education</h2>
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item left">
+                        <div class="glass-card tilt-card-3d timeline-card">
+                            <span class="timeline-date">2022 - 2025</span>
+                            <h3>BCA Computer Applications</h3>
+                            <p>Foundation in core computing principles, logic building, and database essentials.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item right">
+                        <div class="glass-card tilt-card-3d timeline-card">
+                            <span class="timeline-date">2025 - 2027</span>
+                            <h3>M.Sc Computer Science</h3>
+                            <p>Advanced algorithmic frameworks, deep software architecture, and distributed systems design.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="internships" class="scroll-section">
+            <div class="container">
+                <h2 class="section-title text-center">Internships</h2>
+                <div class="row g-4">
+                    <div class="col-12 col-md-4">
+                        <div class="glass-card tilt-card-3d text-center h-100 py-5">
+                            <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                            <h3>Web Development</h3>
+                            <p>Architecting fluid interfaces and optimized architectural systems using modern web protocols.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="glass-card tilt-card-3d text-center h-100 py-5">
+                            <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                            <h3>Machine Learning</h3>
+                            <p>Training predictive analytics, structural pipelines, and processing real-time dataset features.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="glass-card tilt-card-3d text-center h-100 py-5">
+                            <div class="card-icon"><i class="fa-solid fa-vial-circle-check"></i></div>
+                            <h3>Software Testing</h3>
+                            <p>Automated integration validations, architectural pressure testing, and multi-device compliance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="scroll-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-12 col-md-6">
+                        <h2 class="section-title">Core Toolkit</h2>
+                        <p class="fs-5">Interactive 3D structural matrix showing technologies fluidly integrated into production workflows.</p>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div id="skills-sphere-container"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="scroll-section">
+            <div class="container">
+                <h2 class="section-title text-center">Featured Work</h2>
+                
+                <div class="w-100 mb-4">
+                    <div class="glass-card main-project-card tilt-card-3d row align-items-center g-4">
+                        <div class="col-12">
+                            <div class="project-tag">Flagship Production</div>
+                            <h3>YellowBond</h3>
+                            <p class="project-desc">A premium friendship-focused social engagement architecture built with robust cryptographic foundations and spatial micro-interactions.</p>
+                            <div class="tech-stack">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-12 col-md-4">
+                        <div class="glass-card tilt-card-3d mini-project h-100">
+                            <h4>Travel Booking System</h4>
+                            <p>Enterprise orchestration for transit operations and automated transactional pipelines.</p>
+                            <div class="mini-tech"><span>Vanilla Tech Stack</span></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="glass-card tilt-card-3d mini-project h-100">
+                            <h4>Machine Learning</h4>
+                            <p>Algorithmic computer vision modeling tailored for contextual image recognition variants.</p>
+                            <div class="mini-tech"><span>Python</span><span>Data Models</span></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="glass-card tilt-card-3d mini-project h-100">
+                            <h4>Blockchain</h4>
+                            <p>Decentralized immutable record-keeping systems processing transaction sequences safely.</p>
+                            <div class="mini-tech"><span>Security Crypt</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certificates" class="scroll-section">
+            <div class="container">
+                <h2 class="section-title text-center">Credentials</h2>
+                <div class="row g-4">
+                    <div class="col-12 col-md-4">
+                        <div class="glass-card certificate-card tilt-card-3d h-100" data-cert="Full Stack Web Engineering Bundle">
+                            <div class="cert-badge"><i class="fa-solid fa-award"></i></div>
+                            <h3>Full Stack Development</h3>
+                            <span class="view-cert-link">View Validation <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="glass-card certificate-card tilt-card-3d h-100" data-cert="Advanced Machine Learning Paradigms">
+                            <div class="cert-badge"><i class="fa-solid fa-microchip"></i></div>
+                            <h3>Machine Learning</h3>
+                            <span class="view-cert-link">View Validation <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="glass-card certificate-card tilt-card-3d h-100" data-cert="Systems Testing Quality Assurance Certification">
+                            <div class="cert-badge"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h3>Software Testing</h3>
+                            <span class="view-cert-link">View Validation <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="scroll-section">
+            <div class="container max-width: 760px;">
+                <div class="glass-card p-5">
+                    <h2 class="section-title text-center">Let's Connect</h2>
+                    <p class="text-center mb-5 fs-5">Have an exciting concept to bring to life? Let's talk.</p>
+                    
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+                        <a href="mailto:yuvarajranga2005@gmail.com" class="contact-item btn-magnetic text-white text-decoration-none bg-white bg-opacity-10 px-4 py-2 rounded-5 border border-white border-opacity-10"><i class="fa-solid fa-envelope"></i> Email</a>
+                        <a href="tel:+918012331115" class="contact-item btn-magnetic text-white text-decoration-none bg-white bg-opacity-10 px-4 py-2 rounded-5 border border-white border-opacity-10"><i class="fa-solid fa-phone"></i> Phone</a>
+                        <a href="https://github.com" target="_blank" class="contact-item btn-magnetic text-white text-decoration-none bg-white bg-opacity-10 px-4 py-2 rounded-5 border border-white border-opacity-10"><i class="fa-brands fa-github"></i> GitHub</a>
+                        <a href="https://linkedin.com" target="_blank" class="contact-item btn-magnetic text-white text-decoration-none bg-white bg-opacity-10 px-4 py-2 rounded-5 border border-white border-opacity-10"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                    </div>
+
+                    <div class="text-center d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3">
+                        <button class="btn-magnetic btn-glow view-resume-btn TriggerResumeVault"><i class="fa-solid fa-eye"></i> View My Resume</button>
+                        <a href="Black Modern Professional Resume.pdf" download class="btn-magnetic btn-glow download-btn"><i class="fa-solid fa-arrow-down-to-line"></i> Download Resume</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Designed & Developed by <span class="text-gradient font-space">Yuvaraj R</span></p>
+        </footer>
+
+    </div>
+
+    <div id="cert-modal" class="modal-overlay">
+        <div class="modal-card glass-card">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <div class="modal-placeholder-img">
+                    <i class="fa-solid fa-file-invoice modal-big-icon"></i>
+                </div>
+                <h3 id="modal-title">Certificate</h3>
+                <p class="mt-3">Verified Academic Credential Document Token.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="resume-vault-modal" class="resume-overlay-modal">
+        <div class="laser-scanner-line"></div>
+        <button class="close-modal TerminateResumeVault"><i class="fa-solid fa-xmark"></i></button>
+        <div class="resume-container-box">
+            <div class="pdf-frame-wrapper">
+                <iframe src="Black Modern Professional Resume.pdf#toolbar=0" type="application/pdf"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. High-Performance Smooth Scroll Architecture (Lenis)
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                orientation: 'vertical',
+                smoothWheel: true,
+                touchMultiplier: 2,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            lenis.on('scroll', ScrollTrigger.update);
+            ScrollTrigger.scrollerProxy(document.body, {
+                scrollTop(value) {
+                    return arguments.length ? lenis.scrollTo(value, { immediate: true }) : lenis.scroll;
+                },
+                getBoundingClientRect() {
+                    return {top: 0, left: 0, width: window.innerWidth, height: window.innerHeight};
+                }
+            });
+
+            // Smooth Scrolling Handler Triggers
+            document.querySelectorAll('.scroll-to').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    lenis.scrollTo(targetId);
+                });
+            });
+
+            // 2. Custom Fluid Tracking Cursor Systems
+            const cursorOutline = document.querySelector(".custom-cursor");
+            const cursorDot = document.querySelector(".custom-cursor-dot");
+            let mouseX = 0, mouseY = 0;
+            let outlineX = 0, outlineY = 0;
+
+            window.addEventListener("mousemove", (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.left = `${mouseX}px`;
+                cursorDot.style.top = `${mouseY}px`;
+            });
+
+            function updateCursor() {
+                outlineX += (mouseX - outlineX) * 0.12;
+                outlineY += (mouseY - outlineY) * 0.12;
+                if(cursorOutline) {
+                    cursorOutline.style.left = `${outlineX}px`;
+                    cursorOutline.style.top = `${outlineY}px`;
+                }
+                requestAnimationFrame(updateCursor);
+            }
+            requestAnimationFrame(updateCursor);
+
+            document.querySelectorAll("a, .glass-card, .spatial-skill-tag, button").forEach(item => {
+                item.addEventListener("mouseenter", () => {
+                    cursorOutline.style.width = "45px";
+                    cursorOutline.style.height = "45px";
+                    cursorOutline.style.backgroundColor = "rgba(0, 229, 255, 0.08)";
+                });
+                item.addEventListener("mouseleave", () => {
+                    cursorOutline.style.width = "24px";
+                    cursorOutline.style.height = "24px";
+                    cursorOutline.style.backgroundColor = "transparent";
+                });
+            });
+
+            // Interactive Magnetic Buttons Calculations
+            const magneticButtons = document.querySelectorAll('.btn-magnetic');
+            magneticButtons.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const bound = btn.getBoundingClientRect();
+                    const x = e.clientX - bound.left - (bound.width / 2);
+                    const y = e.clientY - bound.top - (bound.height / 2);
+                    gsap.to(btn, { x: x * 0.4, y: y * 0.4, duration: 0.3, ease: "power2.out" });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
+                });
+            });
+
+            // 3. WebGL Background Ambient Environment Pipeline (Three.js)
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("bg-canvas"), antialias: true, alpha: true });
+            
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.position.z = 30;
+
+            const particleCount = window.innerWidth < 768 ? 400 : 900;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+
+            const primaryColor = new THREE.Color("#7C3AED");
+            const secondaryColor = new THREE.Color("#00E5FF");
+
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                positions[i] = (Math.random() - 0.5) * 90;
+                positions[i+1] = (Math.random() - 0.5) * 90;
+                positions[i+2] = (Math.random() - 0.5) * 90;
+
+                const mixedColor = primaryColor.clone().lerp(secondaryColor, Math.random());
+                colors[i] = mixedColor.r;
+                colors[i+1] = mixedColor.g;
+                colors[i+2] = mixedColor.b;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const material = new THREE.PointsMaterial({
+                size: 0.28,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.85,
+                blending: THREE.AdditiveBlending
+            });
+
+            const starParticles = new THREE.Points(geometry, material);
+            scene.add(starParticles);
+
+            const sphereGroup = new THREE.Group();
+            const sphereGeometry = new THREE.SphereGeometry(1.5, 32, 32);
+            
+            for(let i=0; i<4; i++){
+                const sphereMaterial = new THREE.MeshPhongMaterial({
+                    color: i % 2 === 0 ? 0x7C3AED : 0x00E5FF,
+                    emissive: i % 2 === 0 ? 0x220542 : 0x012836,
+                    transparent: true,
+                    opacity: 0.25,
+                    wireframe: true
+                });
+                const mesh = new THREE.Mesh(sphereGeometry, sphereMaterial);
+                mesh.position.set((Math.random()-0.5)*40, (Math.random()-0.5)*30, (Math.random()-0.5)*20);
+                sphereGroup.add(mesh);
+            }
+            scene.add(sphereGroup);
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            const pointLight1 = new THREE.PointLight(0x00E5FF, 2, 50);
+            pointLight1.position.set(10, 20, 10);
+            const pointLight2 = new THREE.PointLight(0x7C3AED, 2, 50);
+            pointLight2.position.set(-10, -20, 10);
+            
+            scene.add(ambientLight, pointLight1, pointLight2);
+
+            let spaceMouseX = 0, spaceMouseY = 0;
+            window.addEventListener('mousemove', (e) => {
+                spaceMouseX = (e.clientX / window.innerWidth) - 0.5;
+                spaceMouseY = (e.clientY / window.innerHeight) - 0.5;
+            });
+
+            function renderFrame() {
+                const elapsedTime = clock.getElapsedTime();
+
+                starParticles.rotation.y = elapsedTime * 0.02;
+                starParticles.rotation.x = elapsedTime * 0.005;
+
+                sphereGroup.children.forEach((mesh, index) => {
+                    mesh.rotation.y += 0.005;
+                    mesh.position.y += Math.sin(elapsedTime + index) * 0.004;
+                });
+
+                camera.position.x += (spaceMouseX * 4 - camera.position.x) * 0.05;
+                camera.position.y += (-spaceMouseY * 4 - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+                requestAnimationFrame(renderFrame);
+            }
+            const clock = new THREE.Clock();
+            renderFrame();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // 4. Skills 3D Spherical Mathematical Distribution Calculations
+            const skillsList = ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'Python', 'MySQL', 'Bootstrap', 'MS Office'];
+            const sphereContainer = document.getElementById('skills-sphere-container');
+            const htmlTagsArray = [];
+            
+            skillsList.forEach((skill, i) => {
+                const phi = Math.acos(-1 + (2 * i) / skillsList.length);
+                const theta = Math.sqrt(skillsList.length * Math.PI) * phi;
+                
+                const radius = window.innerWidth < 768 ? 110 : 150;
+                const x = radius * Math.sin(phi) * Math.cos(theta);
+                const y = radius * Math.sin(phi) * Math.sin(theta);
+                const z = radius * Math.cos(phi);
+
+                const element = document.createElement('div');
+                element.className = 'spatial-skill-tag';
+                element.innerText = skill;
+                sphereContainer.appendChild(element);
+
+                htmlTagsArray.push({ element, x, y, z, originalX: x, originalY: y, originalZ: z });
+            });
+
+            let sphereRotationY = 0;
+            function animateSkillsSphere() {
+                sphereRotationY += 0.006;
+                const cosY = Math.cos(sphereRotationY);
+                const sinY = Math.sin(sphereRotationY);
+
+                const centerX = sphereContainer.offsetWidth / 2;
+                const centerY = sphereContainer.offsetHeight / 2;
+
+                htmlTagsArray.forEach(item => {
+                    const rotX = item.originalX * cosY - item.originalZ * sinY;
+                    const rotZ = item.originalZ * cosY + item.originalX * sinY;
+                    
+                    const scalePerspective = 300 / (300 + rotZ);
+                    const displayX = centerX + rotX * scalePerspective;
+                    const displayY = centerY + item.y * scalePerspective;
+
+                    item.element.style.left = `${displayX}px`;
+                    item.element.style.top = `${displayY}px`;
+                    item.element.style.opacity = (scalePerspective - 0.5) * 1.5;
+                    item.element.style.transform = `translate(-50%, -50%) scale(${scalePerspective})`;
+                    item.element.style.zIndex = Math.round(scalePerspective * 100);
+                });
+
+                requestAnimationFrame(animateSkillsSphere);
+            }
+            animateSkillsSphere();
+
+            // 5. Geometric Glass Cards 3D Interactive Hover Tilt Matrix
+            function initializeDynamicTiltMechanics() {
+                document.querySelectorAll('.tilt-card-3d').forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        
+                        const rotateX = ((y / rect.height) - 0.5) * -16;
+                        const rotateY = ((x / rect.width) - 0.5) * 16;
+
+                        gsap.to(card, {
+                            rotateX: rotateX,
+                            rotateY: rotateY,
+                            transformPerspective: 1000,
+                            scale: 1.02,
+                            duration: 0.3,
+                            ease: "power2.out"
+                        });
+                    });
+
+                    card.addEventListener('mouseleave', () => {
+                        gsap.to(card, {
+                            rotateX: 0,
+                            rotateY: 0,
+                            scale: 1,
+                            duration: 0.6,
+                            ease: "power2.out"
+                        });
+                    });
+                });
+            }
+            initializeDynamicTiltMechanics();
+
+            // 6. GSAP Scroller Timelines Configuration Matrix
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.to(camera.position, {
+                z: 22,
+                scrollTrigger: {
+                    trigger: "#scroll-content",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1
+                }
+            });
+
+            document.querySelectorAll('.scroll-section').forEach(section => {
+                const internalCards = section.querySelectorAll('.glass-card, .section-title, .timeline-item');
+                if (internalCards.length > 0) {
+                    gsap.from(internalCards, {
+                        opacity: 0,
+                        y: 50,
+                        rotateX: -10,
+                        scale: 0.96,
+                        duration: 1.2,
+                        stagger: 0.18,
+                        ease: "power4.out",
+                        scrollTrigger: {
+                            trigger: section,
+                            start: "top 78%",
+                            toggleActions: "play none none none"
+                        }
+                    });
+                }
+            });
+
+            gsap.from(".timeline-line", {
+                scaleY: 0,
+                transformOrigin: "top center",
+                scrollTrigger: {
+                    trigger: ".timeline",
+                    start: "top 70%",
+                    end: "bottom 80%",
+                    scrub: true
+                }
+            });
+
+            // 7. Modals Control Mappings
+            const modal = document.getElementById("cert-modal");
+            const modalTitle = document.getElementById("modal-title");
+            
+            document.querySelectorAll(".certificate-card").forEach(card => {
+                card.addEventListener("click", () => {
+                    modalTitle.innerText = card.getAttribute("data-cert");
+                    modal.classList.add("active");
+                    lenis.stop();
+                });
+            });
+
+            document.querySelector("#cert-modal .close-modal").addEventListener("click", () => {
+                modal.classList.remove("active");
+                lenis.start();
+            });
+
+            // 8. Advanced Vault Animation Logic Layer
+            const resumeVault = document.getElementById("resume-vault-modal");
+            const laserLine = document.querySelector(".laser-scanner-line");
+            const innerBox = document.querySelector(".resume-container-box");
+
+            document.querySelector(".TriggerResumeVault").addEventListener("click", () => {
+                lenis.stop(); // Stop scroll tracking securely
+                resumeVault.classList.add("active");
+
+                // Execute highly staggered technological sequence
+                gsap.killTweensOf([laserLine, innerBox]);
+                gsap.set(laserLine, { top: "0%", opacity: 1 });
+                
+                gsap.fromTo(laserLine, 
+                    { top: "0%" }, 
+                    { top: "100%", duration: 1.5, ease: "power2.inOut", repeat: 1, yoyo: true, onComplete: () => {
+                        gsap.to(laserLine, { opacity: 0, duration: 0.3 });
+                    }}
+                );
+            });
+
+            document.querySelector(".TerminateResumeVault").addEventListener("click", () => {
+                resumeVault.classList.remove("active");
+                lenis.start(); // Resynchronize window smooth navigation engine
+            });
+
+            resumeVault.addEventListener("click", (e) => {
+                if(e.target === resumeVault) {
+                    resumeVault.classList.remove("active");
+                    lenis.start();
+                }
+            });
+
+            // 9. Preloader Progression Timeline Animations
+            gsap.to(".progress-bar", {
+                width: "100%",
+                duration: 2.2,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    gsap.to("#preloader", {
+                        opacity: 0,
+                        duration: 0.8,
+                        ease: "power3.out",
+                        onComplete: () => {
+                            document.getElementById("preloader").style.display = "none";
+                            gsap.from(".reveal-text", {
+                                opacity: 0,
+                                y: 30,
+                                duration: 1,
+                                stagger: 0.15,
+                                ease: "power3.out"
+                            });
+                        }
+                    });
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
